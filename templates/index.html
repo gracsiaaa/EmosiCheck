@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deteksi Emosi Wajah</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Local AI Web App</p>
+                <h1>Deteksi Emosi Berdasarkan Ekspresi Wajah</h1>
+            </div>
+            <div class="status-pill" id="cameraStatus">Kamera belum aktif</div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="video-card">
+                <div class="video-header">
+                    <div>
+                        <h2>Realtime Camera</h2>
+                    </div>
+                    <span class="live-dot" id="liveDot"></span>
+                </div>
+
+                <div class="video-frame">
+                    <img id="videoStream" src="{{ url_for('video_feed') }}" alt="Video stream kamera">
+                </div>
+
+                <div class="button-row">
+                    <button class="btn primary" id="startCameraBtn">Mulai Kamera</button>
+                    <button class="btn danger" id="stopCameraBtn">Hentikan</button>
+                    <a class="btn secondary" href="{{ url_for('download_excel') }}">Download Excel</a>
+                    <button class="btn ghost" id="clearLogBtn">Bersihkan Log</button>
+                </div>
+            </div>
+
+            <aside class="side-panel">
+                <div class="stat-card">
+                    <span>Total Data</span>
+                    <strong id="totalRecords">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Wajah Terdeteksi</span>
+                    <strong id="faceCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Emosi Dominan</span>
+                    <strong id="dominantEmotion">-</strong>
+                </div>
+
+                <div class="emotion-box">
+                    <h3>Deteksi Terbaru</h3>
+                    <div id="latestDetections" class="detection-list empty-state">
+                        Belum ada wajah terdeteksi.
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <h2>Log Deteksi</h2>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Waktu</th>
+                            <th>Face ID</th>
+                            <th>Emosi</th>
+                            <th>Confidence</th>
+                            <th>Posisi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-table">Belum ada data log.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
